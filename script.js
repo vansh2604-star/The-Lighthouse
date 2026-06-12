@@ -11,8 +11,16 @@ const reservationForm = document.getElementById("reservationForm");
 const dateInput = document.getElementById("date");
 const timeSelect = document.getElementById("time");
 const themeToggle = document.getElementById("themeToggle");
+function getLocalTodayString() {
+  const now = new Date();
+  const localYear = now.getFullYear();
+  const localMonth = String(now.getMonth() + 1).padStart(2, "0");
+  const localDay = String(now.getDate()).padStart(2, "0");
+  return `${localYear}-${localMonth}-${localDay}`;
+}
+
 if (dateInput) {
-  const today = new Date().toISOString().split("T")[0];
+  const today = getLocalTodayString();
   dateInput.setAttribute("min", today);
 
   dateInput.addEventListener("change", updateAvailableTimes);
@@ -23,7 +31,7 @@ function updateAvailableTimes() {
   if (!dateInput || !timeSelect) return;
 
   const selectedDate = dateInput.value;
-  const today = new Date().toISOString().split("T")[0];
+  const today = getLocalTodayString();
   const now = new Date();
   const currentHours = now.getHours();
   const currentMinutes = now.getMinutes();
