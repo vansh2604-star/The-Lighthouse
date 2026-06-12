@@ -360,14 +360,19 @@ function stopAutoScroll() {
 if (heroScroll) {
   heroScroll.style.cursor = "pointer";
 
-  // Toggle scroll on click — click once to start, click again to stop
-  heroScroll.addEventListener("click", () => {
+  // Prevent event bubbling so click/pointerdown on the button doesn't trigger global stopAutoScroll
+  heroScroll.addEventListener("click", (e) => {
+    e.stopPropagation();
     autoScrollInterval ? stopAutoScroll() : startAutoScroll();
+  });
+
+  heroScroll.addEventListener("pointerdown", (e) => {
+    e.stopPropagation();
   });
 }
 
-// Stop scrolling on any user interaction
-["mousemove", "touchstart", "keydown", "wheel", "pointerdown"].forEach(
+// Stop scrolling on any user interaction (excluding harmless mouse hover/movement and initial click)
+["keydown", "wheel", "pointerdown", "touchmove"].forEach(
   (event) => {
     window.addEventListener(event, stopAutoScroll);
   },
